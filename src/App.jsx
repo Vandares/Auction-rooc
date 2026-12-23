@@ -93,9 +93,6 @@ const uiText = {
     noResultsBody: 'Try a different word, or clear the search to see the full menu.',
     sectionsNav: 'Menu sections',
     kitchen: 'Sol Beach Kitchen',
-    welcomeTitle: 'Welcome 👋',
-    welcomeBody: 'Hi, welcome to Sol Beach Kitchen',
-    closeLabel: 'Close',
     bestSeller: '★ Best Seller',
     rights: '© 2026 Sol Beach Resort. All rights reserved.',
     madeBy: 'Made by Sol Beach Resort',
@@ -108,9 +105,6 @@ const uiText = {
     noResultsBody: 'جرّب كلمة أخرى، أو امسح البحث لعرض القائمة كاملة.',
     sectionsNav: 'أقسام القائمة',
     kitchen: 'مطبخ سول بيتش',
-    welcomeTitle: 'أهلاً وسهلاً 👋',
-    welcomeBody: 'مرحباً بك في مطبخ سول بيتش',
-    closeLabel: 'إغلاق',
     bestSeller: '★ الأكثر مبيعاً',
     rights: '© 2026 منتجع سول بيتش. جميع الحقوق محفوظة.',
     madeBy: 'من إعداد منتجع سول بيتش',
@@ -221,7 +215,6 @@ const loadSections = () => {
 }
 
 function App() {
-  const [showPopup, setShowPopup] = useState(true)
   const [isAdmin, setIsAdmin] = useState(false)
   const [showAdminLogin, setShowAdminLogin] = useState(false)
   const [loginUsername, setLoginUsername] = useState('')
@@ -831,23 +824,6 @@ function App() {
       dir={isArabic && !isAdmin ? 'rtl' : 'ltr'}
       lang={isArabic && !isAdmin ? 'ar' : 'en'}
     >
-      {showPopup && (
-        <div className="popup-overlay">
-          <div className="popup-box">
-            <button
-              className="popup-close"
-              type="button"
-              onClick={() => setShowPopup(false)}
-              aria-label={t.closeLabel}
-            >
-              ✕
-            </button>
-            <h2>{isAdmin ? uiText.en.welcomeTitle : t.welcomeTitle}</h2>
-            <p>{isAdmin ? uiText.en.welcomeBody : t.welcomeBody}</p>
-          </div>
-        </div>
-      )}
-
       <div className="topbar">
         {isAdmin ? (
           <div className="search-placeholder">Admin Dashboard</div>
